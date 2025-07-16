@@ -1,0 +1,10 @@
+<h1>Add new article</h1>
+<%= form_tag :action => 'create' do %>
+  <p><label for = "article_title">Title</label>: <%= text_field 'article', 'title' %></p>
+  <p><label for = "article_category_id">Category</label>: <%= collection_select(:article, :category_id, @categories, :id, :name) %></p>
+  <p><label for = "article_source">Source</label>: <%= text_field 'article', 'source' %></p>
+  <p><label for = "article_published_at">Published at</label><br/> <%= datetime_field 'article','published_at' %></p>
+  <p><label for = "article_content">Content</label>: <%= text_field 'article', 'content' %></p>
+  <%= submit_tag "Create" %>
+<% end %>
+<%= link_to 'Back', {:action => 'list'} %>

@@ -1,0 +1,33 @@
+  <div class="container my-4">
+    <h1><%= @article.title %></h1>
+    <strong>Category: </strong><%= @article.category.name %><br/>
+    <strong>Published Date: </strong><%= @article.published_at.strftime("%B %d, %Y") %><br/>
+    <strong>Source: </strong><%= @article.source %><br/><br/>
+    <p><%= @article.content %></p>
+    <%= link_to 'Back', 'javascript:history.back()',class:'btn btn-secondary' %>
+    <%if current_user %>
+      <%= link_to "Edit", edit_article_path(@article), class:"btn btn-secondary" %>
+      <%= link_to "Delete", article_path(@article), method: :delete, data: { confirm: "Are you sure?"}, class: "btn btn-danger" %>
+    <% end %>
+
+
+    <h2>Comments</h2>
+    <ul class="list-group">
+      <% @article.comments.each do |comment| %>
+        <li class="list-group-item">
+          <p><%= comment.content %></p>
+        </li>
+      <% end %>
+    </ul>
+
+
+    <h3>Add a Comment</h3>
+    <%= form_tag article_comments_path(@article), method: :post, local: true, class:"form-group" do %>
+      <div class="form-group">
+<!--        <label for = "comment_content"> Content </label>-->
+        <%= label_tag :content, "Add a Comment" %>
+        <%= text_area_tag :content, nil, class: 'form-control', row: 3 %>
+        <%= submit_tag 'Submit', class: 'btn btn-primary' %>
+      </div>
+    <% end %>
+  </div>

@@ -1,0 +1,37 @@
+<% if @articles.blank? %>
+  <div class="container my-4">
+    <p>There are not any news currently in the
+      system.</p>
+  </div>
+<% else %>
+  <div class="container my-4">
+    <% if current_user.present? %>
+      <h2> Welcome "<%= current_user.email %>"</h2>
+    <% end %>
+    <ul id="news">
+      <% @articles.each do |n| %>
+        <% if n.hidden && current_user.nil? %>
+          <% next %> <!-- This will still error, avoid using 'next' -->
+        <% end %>
+          <h3><%= n.title %></h3>
+          <p><%= truncate(n.content, length: 300, separator: ' ', omission: '...') %></p>
+          <span><%= link_to 'Read more', {:action => 'show', :id => n.id} %></span><br/><br/>
+          <div class="d-flex">
+            <%= link_to "Edit", edit_article_path(n), class:"btn btn-secondary" %>
+            <%= form_with url:article_path(n), method: :delete, local: true do %>
+              <%= submit_tag "Delete", class: "btn btn-danger", data: { confirm: "Are you sure?"} %>
+            <% end %>
+
+            <% if n.hidden %>
+              <%= link_to "Unhide", unhide_article_path(n), class: "btn btn-warning" %>
+            <% else %>
+              <%= link_to "Hide", hide_article_path(n), class: "btn btn-warning" %>
+            <% end %>
+          </div>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+<div class="container">
+  <%= link_to "Add new article", {:action => 'new' }, class: "btn btn-success"%>
+</div>

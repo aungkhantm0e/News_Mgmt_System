@@ -1,0 +1,11 @@
+<div class="container">
+  <%= form_with model: @category, local: true do |form| %>
+    <div class="form-group">
+      <h3><%= form.label :name %></h3>
+      <%= form.text_field :name, class: "form-control" %>
+    </div>
+
+    <%= form.submit "Create Category", class: "btn btn-primary" %>
+    <%= link_to "Back to Categories", categories_path, class: "btn btn-secondary my-3" %>
+  <% end %>
+</div>

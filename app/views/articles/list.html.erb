@@ -1,0 +1,21 @@
+<% if @articles.blank? %>
+  <div class="container my-4">
+    <p>There are not any news currently in the
+      system.</p>
+  </div>
+<% else %>
+  <div class="container my-4">
+    <h2>Recent News</h2>
+      <ul id="news">
+        <% @articles.each do |n| %>
+          <% if n.hidden %>
+            <% next %>
+          <% end %>
+          <h3><%= n.title %></h3>
+          <p><%= truncate(n.content, length: 300, separator: ' ', omission: '...') %></p>
+
+          <span><%= link_to 'Read more', {:action => 'show', :id => n.id} %></span><br/><br/>
+        <% end %>
+      </ul>
+  </div>
+<% end %>

@@ -1,0 +1,23 @@
+<div class="container my-4">
+  <% @categories.each do |category| %>
+  <h2>Category: <%= category.name %></h2>
+  <% if category.articles.any? %>
+    <ul class="list-group mb-4">
+      <% category.articles.each do |article| %>
+        <% if article.hidden %>
+          <% next %>
+        <% end %>
+        <li class="list-group-item">
+          <h5><%= article.title %></h5>
+          <p><%= truncate(article.content, length: 300, separator: ' ', omission: '...')  %></p>
+          <span><%= link_to 'Read more', {:action => 'show', :id => article.id} %></span><br/><br/>
+        </li>
+      <% end %>
+    </ul>
+    <% else %>
+      <div class="container mx-auto">
+        <p class="text-muted">No articles available in this category.</p>
+      </div>
+    <% end %>
+  <% end %>
+</div>

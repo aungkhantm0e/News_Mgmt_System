@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "News Mgmt System" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/assets/news_logo.jpg" type="image/png">
+    <link rel="icon" href="/assets/news_logo.jpg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/news_logo.jpg">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
+  </head>
+
+<body>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+  <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #e3f2fd;">
+    <div class="container">
+      <!-- Row for Logo and Title -->
+      <div class="row w-100">
+        <div class="col-12 d-flex align-items-center">
+          <%= link_to image_tag('news_logo.jpg', alt: 'News Logo', class: 'logo navbar-brand me-2'), root_path %>
+          <h1 class="navbar-title mb-0" style="font-size: 1.5rem;">News Management System</h1>
+        </div>
+      </div>
+
+      <!-- Navbar toggler for mobile view -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Row for Nav Links and Search Form -->
+      <div class="collapse navbar-collapse mt-3 w-100" id="navbarContent">
+        <div class="row w-100">
+          <!-- Navigation Links -->
+          <div class="col-12 d-flex flex-column flex-lg-row align-items-lg-center">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <%= link_to 'Home', root_path, class: "nav-link" %>
+              </li>
+              <li class="nav-item">
+                <%= link_to 'News', cat_articles_path, class: "nav-link" %>
+              </li>
+              <% if current_user.present? %>
+                <li class="nav-item">
+                  <%= link_to 'Admin', admin_path, class: "nav-link" %>
+                </li>
+              <% end %>
+              <% if current_user.nil? %>
+                <%= link_to "Sign up", new_user_path, class:"nav-link" %>
+                <%= link_to "Log In", sessions_new_path, class: "nav-link"%>
+              <% end %>
+              <% if current_user.present? %>
+                <%= link_to "Create Category", new_category_path, class:"nav-link" %>
+              <% end %>
+            </ul>
+
+            <!-- Search Form -->
+            <div class="col-12 col-lg-4 d-flex justify-content-end">
+              <%= form_tag('/articles/search', method: :get, class: 'd-flex') do %>
+                <%= text_field_tag :query, params[:query], placeholder: "Search keywords", class: "form-control me-2" %>
+                <%= submit_tag "Search", class: "btn btn-outline-success" %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% if current_user.present? %>
+      <%= form_with url: logout_path, method: :delete, class:"mx-3" do %>
+        <%= submit_tag "Logout", class: "btn btn-danger", data:{ confirm: "Are you sure you wanna log out?"} %>
+      <% end %>
+    <% end %>
+  </nav>
+  <nav class="nav flex-column">
+
+  </nav>
+
+<%= yield %>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!-- app/views/articles/new.html.erb -->
+<div class="container my-4">
+  <h3>Search results based on: "<%= params[:query] %>"</h3><br/>
+
+  <% if @articles.present? %>
+    <ul class="list-group">
+      <% @articles.each do |article| %>
+        <li class="list-group-item">
+          <h3><%= article.title %></h3>
+          <p><%= truncate(article.content, length: 300) %></p>
+            <%= link_to "Read more", article_path(article.id) %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No articles found for "<%= params[:query] %>".</p>
+  <% end %>
+</div>
